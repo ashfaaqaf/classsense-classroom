@@ -14,33 +14,55 @@
 <style>
 :root{--board:#1d4a3c;--deep:#143529;--chalk:#fffdf4;--lamp:#ffd23f;--ink:#17261f;--paper:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--board);color:var(--chalk);color-scheme:only light;font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
-main{max-width:860px;margin:auto;padding:18px 16px 28px}
+/* Upright screens: picture on top, words and buttons below. Wide screens: picture on the left, words and buttons on the right.
+   Type grows with the screen, and the picture is limited by both width and height so that one step fits on one screen. */
+body{margin:0;background:var(--board);color:var(--chalk);color-scheme:only light;font:clamp(17px,1.4vw + 1.2vh,28px)/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{--gap:16px;display:grid;grid-template:"top" auto "pic" auto "txt" 1fr/minmax(0,1fr);min-height:100vh;min-height:100svh;padding:var(--gap) var(--gap) 0}
+.top{grid-area:top;padding-bottom:.6em}
+.pic{grid-area:pic;width:100%;max-width:80vh;max-width:80svh;margin:auto}
+.txt{grid-area:txt;display:flex;flex-direction:column}
 h1,h2{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,6vw,42px)}
-h1{margin-bottom:12px}#intro{margin:-6px 0 14px}
+h1{font-size:1.6em}#intro{margin:.25em 0 0;max-width:62ch}
 svg{display:block;width:100%;height:auto;border:6px solid #b98246;border-radius:6px;background:#f2dfb0}
 .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;background:var(--deep)}
-.now div{padding:8px 6px;text-align:center;font-size:15px;line-height:1.25}
-.now dt{opacity:.9}.now dd{margin:0;font-weight:700;font-size:18px}
+.now div{padding:.4em .3em;text-align:center;font-size:.86em;line-height:1.2}
+.now dt{opacity:.9}.now dd{margin:0;font-weight:700;font-size:1.15em}
 .now .on{background:var(--lamp);color:var(--ink)}
-#say{min-height:9.7em;padding:16px 0 4px}
-#say h2{font-size:clamp(24px,5vw,32px);margin-bottom:6px}
+#say{padding:.7em 0 .8em}
+#say h2{font-size:1.4em;margin-bottom:.2em}
 #say p{margin:0;max-width:62ch}
-button,.go{font:700 20px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:56px;padding:12px 20px;border:0;border-radius:6px;cursor:pointer;text-align:center}
-.go{display:block;width:100%;background:var(--lamp);color:var(--ink);text-decoration:none}
+button,.go{font:700 1.1em/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:max(48px,2.7em);padding:.5em .8em;border:0;border-radius:6px;cursor:pointer;text-align:center;touch-action:manipulation}
+.go{display:flex;align-items:center;justify-content:center;width:100%;background:var(--lamp);color:var(--ink);text-decoration:none}
 .go:disabled{background:#8fa79c;cursor:default}
-.plain{background:none;color:var(--chalk);text-decoration:underline;font-weight:400;font-size:17px;min-height:48px;padding:8px 4px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
-.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.play button{background:var(--deep);color:var(--chalk);border:2px solid var(--chalk);font-size:17px}
+.plain{background:none;color:var(--chalk);text-decoration:underline;font-weight:400;font-size:.95em;min-height:48px;padding:.3em .2em}
+/* The main button stays in reach at the bottom, even where a long text needs scrolling. */
+.ctl{position:sticky;bottom:0;margin-top:auto;padding:6px 0 4px;background:var(--board)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.play button{background:var(--deep);color:var(--chalk);border:2px solid var(--chalk);font-size:.95em}
 .play button[aria-pressed=true]{background:var(--chalk);color:var(--ink)}
 :focus-visible{outline:3px solid #ff8b5e;outline-offset:3px}
+@media(max-width:599px) and (max-aspect-ratio:999/1000){
+main{--gap:14px}h1{font-size:clamp(18px,5.6vw,30px)}
+.pic{width:auto;max-width:none;margin:0 calc(var(--gap)*-1)}.pic>svg{border-width:5px 0;border-radius:0}#lab text,#sen{font-size:28px}}
+@media(min-width:600px) and (max-aspect-ratio:999/1000){main{--gap:28px}.play{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:560px) and (min-aspect-ratio:1/1){
+body{font-size:clamp(15px,.6vw + 1.4vh,30px)}
+main{--gap:clamp(12px,2.2vw,48px);--pw:min(62vw,(100vh - 2*var(--gap) - 4em)*1.6);--pad:max(var(--gap),(100vh - var(--pw)/1.6 - 4em)/2);grid-template:"pic top" auto "pic txt" 1fr/auto minmax(0,1fr);column-gap:var(--gap);padding:var(--pad) var(--gap)}
+@supports(height:1svh){main{--pw:min(62vw,(100svh - 2*var(--gap) - 4em)*1.6);--pad:max(var(--gap),(100svh - var(--pw)/1.6 - 4em)/2)}}
+.pic{align-self:start;position:sticky;top:var(--gap);margin:0;max-width:none;width:var(--pw)}
+.ctl{padding-bottom:0}}
+@media(min-width:560px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:5/4){main{padding-top:var(--gap)}}
+/* Short screens keep the title for the first step only, so the picture and the words get the room. */
+@media(max-height:760px) and (max-aspect-ratio:999/1000),(max-height:500px){.top:has(#intro[hidden]){display:none}}
+/* Phones: the four room buttons come before the words, so they stay in view with the picture they change. */
+@media(max-height:760px) and (max-aspect-ratio:999/1000),(max-height:500px){#play{padding-top:12px}#play:not([hidden])~.ctl{order:2}.txt:has(#play:not([hidden])) #say{order:1}}
+@media(max-height:640px) and (max-aspect-ratio:999/1000){body{font-size:16px}}
 footer{background:var(--paper);color:var(--ink)}
-footer div{max-width:860px;margin:auto;padding:26px 16px 36px}
-footer h2{font-size:25px;margin-bottom:6px}footer p{margin:0 0 16px;max-width:64ch}
-footer .go{max-width:420px}
-.sm{font-size:16px}
+footer div{max-width:46em;margin:auto;padding:1.4em 16px 2em}
+footer h2{font-size:1.4em;margin-bottom:.2em}footer p{margin:0 0 16px;max-width:64ch}
+footer .go{max-width:22em}
+.sm{font-size:.9em}
 [hidden]{display:none!important}
 .f{transition:opacity .8s,transform .9s,fill .8s}
 @media(prefers-reduced-motion:reduce){.f{transition:none}}
@@ -48,10 +70,10 @@ footer .go{max-width:420px}
 </head>
 <body>
 <main>
-<h1>A classroom that saves electricity</h1>
-<p id="intro">ClassSense is a student project. It turns the lights and the fan in a classroom on and off by itself, so an empty room does not waste electricity. Read each step first. Press Play when you are ready to watch.</p>
+<div class="top"><h1>A classroom that saves electricity</h1>
+<p id="intro">ClassSense is a student project. It turns the lights and the fan in a classroom on and off by itself, so an empty room wastes no electricity. Read each step, then press Play.</p></div>
 
-<svg viewBox="0 0 800 500" role="img" aria-labelledby="t">
+<div class="pic"><svg viewBox="0 0 800 500" role="img" aria-labelledby="t">
 <title id="t">Drawing of a classroom with a window, two rows of lights, a ceiling fan, desks and a door</title>
 <rect width="800" height="370" fill="#f2dfb0"/><rect y="370" width="800" height="130" fill="#c08a56"/><path d="M0 370h800v10H0z" fill="#9d6b3e"/>
 <rect width="800" height="34" fill="#fbf3dc"/><path d="M0 34h800v5H0z" fill="#d9c48f"/>
@@ -69,7 +91,7 @@ footer .go{max-width:420px}
 <!-- door and sensor -->
 <rect x="656" y="150" width="112" height="222" fill="#7a4d28"/><rect x="664" y="158" width="96" height="214" fill="#b4783f"/><rect x="678" y="176" width="68" height="68" fill="#9b6534"/><circle cx="676" cy="272" r="6" fill="#f4d58a"/>
 <g id="kit" class="f"><g><rect x="690" y="116" width="44" height="22" rx="5" fill="#fff"/><circle id="eye" cx="712" cy="127" r="7" fill="#8c8c84"/></g>
-<text x="712" y="106" text-anchor="middle" font-size="24" fill="#17261f">sensor</text>
+<text id="sen" x="712" y="106" text-anchor="middle" font-size="27" fill="#17261f">sensor</text>
 <!-- small screen -->
 <rect x="548" y="176" width="92" height="60" rx="4" fill="#2b2b28"/><rect x="554" y="182" width="80" height="48" fill="#cfe3a4"/><text id="scr1" x="594" y="203" text-anchor="middle" font-size="17" font-weight="700" fill="#17261f">EMPTY</text><text id="scr2" x="594" y="223" text-anchor="middle" font-size="17" fill="#17261f">24°C</text>
 <g><rect x="600" y="246" width="40" height="46" rx="4" fill="#2b2b28"/><g fill="#fffdf4"><rect x="606" y="252" width="12" height="9"/><rect x="622" y="252" width="12" height="9"/><rect x="606" y="265" width="12" height="9"/><rect x="622" y="265" width="12" height="9"/><rect x="606" y="278" width="12" height="9"/><rect x="622" y="278" width="12" height="9"/></g><rect id="ring" x="592" y="238" width="56" height="62" rx="8" fill="none" stroke="#e8431f" stroke-width="7" hidden/></g></g>
@@ -82,9 +104,9 @@ footer .go{max-width:420px}
 <g id="desks"></g>
 <rect id="dark" class="f" width="800" height="500" fill="#101a22"/>
 <!-- lights -->
-<g font-size="24" text-anchor="middle"><path d="M160 34v18M250 34v18M540 34v18M630 34v18" stroke="#6b6b64" stroke-width="4"/>
+<g font-size="27" text-anchor="middle"><path d="M160 34v18M250 34v18M540 34v18M630 34v18" stroke="#6b6b64" stroke-width="4"/>
 <rect id="l1" class="f" x="130" y="50" width="150" height="17" rx="5"/><rect id="l2" class="f" x="510" y="50" width="150" height="17" rx="5"/>
-<g id="lab" class="f"><text x="205" y="93">window lights</text><text x="585" y="93">inner lights</text></g></g>
+<g id="lab" class="f"><text x="192" y="93">window lights</text><text x="585" y="93">inner lights</text></g></g>
 <!-- fan -->
 <g transform="translate(395 86)"><path d="M-3-52h6v44h-6z" fill="#6b6b64"/><g transform="scale(1 .3)"><g id="fan"><path id="bl" d="M10-10q50-16 92-2 8 12 0 24-44 12-92-4z" fill="#7a4d28"/><use href="#bl" transform="rotate(120)"/><use href="#bl" transform="rotate(240)"/></g></g><ellipse rx="17" ry="11" fill="#55534c"/></g>
 <rect id="spot" rx="10" fill="none" stroke="#e8431f" stroke-width="8" hidden/>
@@ -94,19 +116,19 @@ footer .go{max-width:420px}
 <g text-anchor="middle" font-size="26" font-weight="700" fill="#17261f"><rect id="r1b" x="212" y="232" width="146" height="42" rx="5"/><text id="r1" x="285" y="262"></text><rect x="212" y="288" width="146" height="42" rx="5" fill="#d5dcd2"/><text x="285" y="318">EMPTY</text></g></g>
 <g id="msg" hidden><rect width="150" height="46" rx="6" fill="#e8431f"/><text id="msgt" x="75" y="32" text-anchor="middle" font-size="25" font-weight="700" fill="#fff"></text></g>
 <!-- clock -->
-<g id="clock" hidden><rect x="180" y="404" width="440" height="90" rx="6" fill="#fffdf4" stroke="#17261f" stroke-width="4"/><g text-anchor="middle" font-size="31" font-weight="700" fill="#17261f"><text id="clk" x="400" y="440"></text><text id="clk2" x="400" y="477"></text></g></g>
+<g id="clock" hidden><rect x="150" y="400" width="500" height="94" rx="6" fill="#fffdf4" stroke="#17261f" stroke-width="4"/><g text-anchor="middle" font-size="35" font-weight="700" fill="#17261f"><text id="clk" x="400" y="438"></text><text id="clk2" x="400" y="477"></text></g></g>
 <g id="pad" hidden><rect x="215" y="152" width="370" height="196" rx="8" fill="#2b2b28"/><rect x="235" y="172" width="330" height="70" fill="#cfe3a4"/><g font-size="26" font-weight="700" fill="#17261f" text-anchor="middle"><text id="p1" x="400" y="203"></text><text id="p2" x="400" y="232"></text></g><g id="keys"></g></g>
 <g id="playb" hidden style="cursor:pointer"><rect width="800" height="500" fill="#101a22" opacity=".3"/><circle cx="400" cy="250" r="72" fill="#ffd23f" stroke="#17261f" stroke-width="6"/><path d="M378 210l64 40-64 40z" fill="#17261f"/></g>
 </svg>
-<dl class="now"><div id="n1"><dt>Window lights</dt><dd></dd></div><div id="n2"><dt>Inner lights</dt><dd></dd></div><div id="n3"><dt>Fan</dt><dd></dd></div></dl>
+<dl class="now"><div id="n1"><dt>Window lights</dt><dd></dd></div><div id="n2"><dt>Inner lights</dt><dd></dd></div><div id="n3"><dt>Fan</dt><dd></dd></div></dl></div>
 
-<section id="say" aria-live="polite"><h2></h2><p></p></section>
+<div class="txt"><section id="say" aria-live="polite"><h2></h2><p></p></section>
 <div class="play" id="play" hidden>
 <button id="b-people" aria-pressed="true">People inside</button><button id="b-sun" aria-pressed="false">Sunny outside</button>
 <button id="b-hot" aria-pressed="false">Hot room</button><button id="b-lec" aria-pressed="false">Lecture</button></div>
-<button class="go" id="next"></button>
+<div class="ctl"><button class="go" id="next"></button>
 <a class="go" id="form1" hidden target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfDPUHvqjh7iOzJL-XHvMn-PKIgYEEe4L9NWcZherrFJSL4ug/viewform">Tell us what you think</a>
-<div class="row"><button class="plain" id="back">Go back</button><button class="plain" id="again" hidden>Play again</button><span id="count" class="sm"></span></div>
+<div class="row"><button class="plain" id="back">Go back</button><button class="plain" id="again" hidden>Play again</button><span id="count" class="sm"></span></div></div></div>
 </main>
 <footer><div>
 <h2>Now tell us what you think</h2>
@@ -184,7 +206,7 @@ function show(n){
   $('next').hidden=!!x.free;$('form1').hidden=$('play').hidden=!x.free;$('back').style.visibility=n?'visible':'hidden';$('count').textContent=`Step ${n+1} of ${steps.length}`;
   if(x.free)why();
 }
-$('next').onclick=()=>play?start():show(step+1);$('playb').onclick=start;$('again').onclick=()=>{show(step);start()};$('back').onclick=()=>show(step-1);
+$('next').onclick=()=>play?start():(show(step+1),scrollTo(0,0));$('playb').onclick=start;$('again').onclick=()=>{show(step);start()};$('back').onclick=()=>{show(step-1);scrollTo(0,0)};
 const flip=(i,f)=>$('b-'+i).onclick=()=>{clearInterval(timer);f();see('ring',0);see('clock',0);draw();why();
   if(s.lec){if(i=='lec'){see('ring',1);setTimeout(()=>see('ring',0),1500)}tell('Lecture: lights stay ON',s.people?'even if nobody moves':'even with nobody moving')}};
 flip('people',()=>s.people=+!s.people);flip('sun',()=>s.sun=+!s.sun);flip('hot',()=>s.temp=s.temp>25?24:31);flip('lec',()=>s.lec=+!s.lec);
