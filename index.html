@@ -49,7 +49,7 @@ footer .go{max-width:420px}
 <body>
 <main>
 <h1>A classroom that saves electricity</h1>
-<p id="intro">ClassSense is a student project. It turns the lights and the fan in a classroom on and off by itself, so an empty room does not waste electricity. Tap the yellow button to see how it works.</p>
+<p id="intro">ClassSense is a student project. It turns the lights and the fan in a classroom on and off by itself, so an empty room does not waste electricity. Read each step first. Press Play when you are ready to watch.</p>
 
 <svg viewBox="0 0 800 500" role="img" aria-labelledby="t">
 <title id="t">Drawing of a classroom with a window, two rows of lights, a ceiling fan, desks and a door</title>
@@ -96,6 +96,7 @@ footer .go{max-width:420px}
 <!-- clock -->
 <g id="clock" hidden><rect x="180" y="404" width="440" height="90" rx="6" fill="#fffdf4" stroke="#17261f" stroke-width="4"/><g text-anchor="middle" font-size="31" font-weight="700" fill="#17261f"><text id="clk" x="400" y="440"></text><text id="clk2" x="400" y="477"></text></g></g>
 <g id="pad" hidden><rect x="215" y="152" width="370" height="196" rx="8" fill="#2b2b28"/><rect x="235" y="172" width="330" height="70" fill="#cfe3a4"/><g font-size="26" font-weight="700" fill="#17261f" text-anchor="middle"><text id="p1" x="400" y="203"></text><text id="p2" x="400" y="232"></text></g><g id="keys"></g></g>
+<g id="playb" hidden style="cursor:pointer"><rect width="800" height="500" fill="#101a22" opacity=".3"/><circle cx="400" cy="250" r="72" fill="#ffd23f" stroke="#17261f" stroke-width="6"/><path d="M378 210l64 40-64 40z" fill="#17261f"/></g>
 </svg>
 <dl class="now"><div id="n1"><dt>Window lights</dt><dd></dd></div><div id="n2"><dt>Inner lights</dt><dd></dd></div><div id="n3"><dt>Fan</dt><dd></dd></div></dl>
 
@@ -105,7 +106,7 @@ footer .go{max-width:420px}
 <button id="b-hot" aria-pressed="false">Hot room</button><button id="b-lec" aria-pressed="false">Lecture</button></div>
 <button class="go" id="next"></button>
 <a class="go" id="form1" hidden target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfDPUHvqjh7iOzJL-XHvMn-PKIgYEEe4L9NWcZherrFJSL4ug/viewform">Tell us what you think</a>
-<div class="row"><button class="plain" id="back">Go back</button><span id="count" class="sm"></span></div>
+<div class="row"><button class="plain" id="back">Go back</button><button class="plain" id="again" hidden>Play again</button><span id="count" class="sm"></span></div>
 </main>
 <footer><div>
 <h2>Now tell us what you think</h2>
@@ -141,12 +142,13 @@ function draw(){
 function spin(t){angle+=(t-last)*speed;last=t;$('fan').setAttribute('transform',`rotate(${angle%360})`);if(speed)requestAnimationFrame(spin)}
 
 // Runs a list of small changes one after another; the button waits until they are done.
-function run(list,ms,end){clearInterval(timer);$('next').disabled=true;let i=0;const go=()=>{if(i<list.length)list[i++]();else{clearInterval(timer);$('next').disabled=false;end&&end()}};go();timer=setInterval(go,ms)}
+const slow=1.4; // 1 = the first published speed, higher = slower
+function run(list,ms,end){ms*=slow;clearInterval(timer);$('next').disabled=true;let i=0;const go=()=>{if(i<list.length)list[i++]();else{clearInterval(timer);$('next').disabled=false;$('again').hidden=false;end&&end()}};go();timer=setInterval(go,ms)}
 const pad=(a,b)=>()=>{$('pad').removeAttribute('hidden');$('p1').textContent=a;$('p2').textContent=b};
 const spot=(x,y,w,h,a,b)=>()=>{see('spot',1);Object.entries({x,y,width:w,height:h}).forEach(([k,v])=>$('spot').setAttribute(k,v));tell(a,b)};
 // The message slides from the small wall screen to the office computer.
 const send=word=>()=>{see('msg',1);$('msgt').textContent=word;tell('The room sends a message:','"'+word.toLowerCase()+'"');const from=[520,184],to=[208,230],t0=performance.now();
-  const mv=t=>{const k=calm?1:Math.min(1,(t-t0)/1500),e=k*k*(3-2*k);$('msg').setAttribute('transform',`translate(${from[0]+(to[0]-from[0])*e} ${from[1]+(to[1]-from[1])*e})`);if(k<1)requestAnimationFrame(mv);else{see('msg',0);room(word)}};requestAnimationFrame(mv)};
+  const mv=t=>{const k=calm?1:Math.min(1,(t-t0)/(1500*slow)),e=k*k*(3-2*k);$('msg').setAttribute('transform',`translate(${from[0]+(to[0]-from[0])*e} ${from[1]+(to[1]-from[1])*e})`);if(k<1)requestAnimationFrame(mv);else{see('msg',0);room(word)}};requestAnimationFrame(mv)};
 const room=w=>{$('r1').textContent=w;$('r1b').style.fill=w=='IN USE'?'#ffd23f':'#d5dcd2'};
 const steps=[
  {b:'See the answer',h:'The problem',p:'The class has finished and everyone has gone home. Nobody switched anything off, so the lights and the fan keep running. That wastes electricity.',s:{people:1,sun:0,temp:31,lec:0,old:1},
@@ -173,13 +175,16 @@ const steps=[
  {h:'Your turn',p:'',s:{people:1,sun:0,temp:24,lec:0},free:1}];
 function why(){const r=lights();$('say').lastElementChild.textContent=(!r.use?'Nobody is inside, so everything is off.':(s.lec?'The teacher pressed the lecture key, so the lights stay on for one hour, even if nobody moves. ':'')+(s.sun?'The sun lights the window side, so only the inner lights are on.':'It is dark outside, so both rows of lights are on.')+(r.fan?' The room is hot, so the fan is on.':' The room is cool, so the fan is off.'))+' Change something and see what happens.';
  [['people',s.people],['sun',s.sun],['hot',s.temp>25],['lec',s.lec]].forEach(([i,v])=>$('b-'+i).setAttribute('aria-pressed',!!v))}
+// A step that moves waits for Play, so people can read first.
+let play;
+function start(){const go=play;play=0;see('playb',0);$('again').hidden=true;$('next').textContent=steps[step].b;go()}
 function show(n){
   clearInterval(timer);step=n;const x=steps[n];s={...x.s};see('intro',!n);['clock','pad','ring','spot','office','msg'].forEach(i=>see(i,0));draw();
-  $('say').firstElementChild.textContent=x.h;$('say').lastElementChild.textContent=x.p;$('next').textContent=x.b||'';$('next').disabled=false;
+  $('say').firstElementChild.textContent=x.h;$('say').lastElementChild.textContent=x.p;play=x.go;$('next').textContent=play?'Play':x.b||'';$('next').disabled=false;$('again').hidden=true;see('playb',play);
   $('next').hidden=!!x.free;$('form1').hidden=$('play').hidden=!x.free;$('back').style.visibility=n?'visible':'hidden';$('count').textContent=`Step ${n+1} of ${steps.length}`;
-  if(x.free)why();if(x.go)x.go();
+  if(x.free)why();
 }
-$('next').onclick=()=>show(step+1);$('back').onclick=()=>show(step-1);
+$('next').onclick=()=>play?start():show(step+1);$('playb').onclick=start;$('again').onclick=()=>{show(step);start()};$('back').onclick=()=>show(step-1);
 const flip=(i,f)=>$('b-'+i).onclick=()=>{clearInterval(timer);f();see('ring',0);see('clock',0);draw();why();
   if(s.lec){if(i=='lec'){see('ring',1);setTimeout(()=>see('ring',0),1500)}tell('Lecture: lights stay ON',s.people?'even if nobody moves':'even with nobody moving')}};
 flip('people',()=>s.people=+!s.people);flip('sun',()=>s.sun=+!s.sun);flip('hot',()=>s.temp=s.temp>25?24:31);flip('lec',()=>s.lec=+!s.lec);
