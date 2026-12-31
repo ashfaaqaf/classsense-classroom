@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassSense: try the classroom</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A drawn classroom you can tap through. See how the lights and the fan switch by themselves, so empty rooms do not waste electricity.">
+<meta property="og:title" content="ClassSense: try the classroom">
+<meta property="og:description" content="A drawn classroom you can tap through. See how the lights and the fan switch by themselves, so empty rooms do not waste electricity.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashfaaqaf.github.io/classsense-classroom/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700&display=swap">
+<style>
+:root{--board:#1d4a3c;--deep:#143529;--chalk:#fffdf4;--lamp:#ffd23f;--ink:#17261f;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--board);color:var(--chalk);color-scheme:only light;font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:18px 16px 28px}
+h1,h2{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,42px)}
+h1{margin-bottom:12px}#intro{margin:-6px 0 14px}
+svg{display:block;width:100%;height:auto;border:6px solid #b98246;border-radius:6px;background:#f2dfb0}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;background:var(--deep)}
+.now div{padding:8px 6px;text-align:center;font-size:15px;line-height:1.25}
+.now dt{opacity:.9}.now dd{margin:0;font-weight:700;font-size:18px}
+.now .on{background:var(--lamp);color:var(--ink)}
+#say{min-height:9.7em;padding:16px 0 4px}
+#say h2{font-size:clamp(24px,5vw,32px);margin-bottom:6px}
+#say p{margin:0;max-width:62ch}
+button,.go{font:700 20px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:56px;padding:12px 20px;border:0;border-radius:6px;cursor:pointer;text-align:center}
+.go{display:block;width:100%;background:var(--lamp);color:var(--ink);text-decoration:none}
+.go:disabled{background:#8fa79c;cursor:default}
+.plain{background:none;color:var(--chalk);text-decoration:underline;font-weight:400;font-size:17px;min-height:48px;padding:8px 4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.play button{background:var(--deep);color:var(--chalk);border:2px solid var(--chalk);font-size:17px}
+.play button[aria-pressed=true]{background:var(--chalk);color:var(--ink)}
+:focus-visible{outline:3px solid #ff8b5e;outline-offset:3px}
+footer{background:var(--paper);color:var(--ink)}
+footer div{max-width:860px;margin:auto;padding:26px 16px 36px}
+footer h2{font-size:25px;margin-bottom:6px}footer p{margin:0 0 16px;max-width:64ch}
+footer .go{max-width:420px}
+.sm{font-size:16px}
+[hidden]{display:none!important}
+.f{transition:opacity .8s,transform .9s,fill .8s}
+@media(prefers-reduced-motion:reduce){.f{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>A classroom that saves electricity</h1>
+<p id="intro">ClassSense is a student project. It turns the lights and the fan in a classroom on and off by itself, so an empty room does not waste electricity. Tap the yellow button to see how it works.</p>
+
+<svg viewBox="0 0 800 500" role="img" aria-labelledby="t">
+<title id="t">Drawing of a classroom with a window, two rows of lights, a ceiling fan, desks and a door</title>
+<rect width="800" height="370" fill="#f2dfb0"/><rect y="370" width="800" height="130" fill="#c08a56"/><path d="M0 370h800v10H0z" fill="#9d6b3e"/>
+<rect width="800" height="34" fill="#fbf3dc"/><path d="M0 34h800v5H0z" fill="#d9c48f"/>
+<!-- window -->
+<rect x="28" y="118" width="172" height="176" fill="#8a5a30"/>
+<svg x="38" y="128" width="152" height="156" viewBox="0 0 152 156" style="border:0;border-radius:0">
+<rect id="sky" class="f" width="152" height="156" fill="#5d717a"/>
+<circle id="sun" class="f" cx="98" cy="50" r="27" fill="#ffc21a"/>
+<g id="cloud" class="f" fill="#c3cdd0"><circle cx="52" cy="58" r="21"/><circle cx="80" cy="48" r="27"/><circle cx="108" cy="60" r="19"/><rect x="50" y="56" width="60" height="23" rx="11"/></g>
+<path d="M0 128q40-28 80-8t72-6v42H0z" fill="#4d7a48"/></svg>
+<path d="M110 128h8v156h-8zM38 200h152v8H38z" fill="#8a5a30"/><path d="M20 292h188v12H20z" fill="#a8733f"/>
+<!-- board -->
+<rect x="262" y="146" width="262" height="130" fill="#8a5a30"/><rect x="270" y="154" width="246" height="114" fill="#245c49"/>
+<text id="lec" x="393" y="224" text-anchor="middle" font-size="40" font-weight="700" fill="#ffe14d" hidden>LECTURE</text><g id="notes"><path d="M290 182h110M290 204h150M290 226h84" stroke="#e9f2e6" stroke-width="5" stroke-linecap="round"/><circle cx="472" cy="224" r="22" fill="none" stroke="#e9f2e6" stroke-width="5"/></g>
+<!-- door and sensor -->
+<rect x="656" y="150" width="112" height="222" fill="#7a4d28"/><rect x="664" y="158" width="96" height="214" fill="#b4783f"/><rect x="678" y="176" width="68" height="68" fill="#9b6534"/><circle cx="676" cy="272" r="6" fill="#f4d58a"/>
+<g id="kit" class="f"><g><rect x="690" y="116" width="44" height="22" rx="5" fill="#fff"/><circle id="eye" cx="712" cy="127" r="7" fill="#8c8c84"/></g>
+<text x="712" y="106" text-anchor="middle" font-size="24" fill="#17261f">sensor</text>
+<!-- small screen -->
+<rect x="548" y="176" width="92" height="60" rx="4" fill="#2b2b28"/><rect x="554" y="182" width="80" height="48" fill="#cfe3a4"/><text id="scr1" x="594" y="203" text-anchor="middle" font-size="17" font-weight="700" fill="#17261f">EMPTY</text><text id="scr2" x="594" y="223" text-anchor="middle" font-size="17" fill="#17261f">24°C</text>
+<g><rect x="600" y="246" width="40" height="46" rx="4" fill="#2b2b28"/><g fill="#fffdf4"><rect x="606" y="252" width="12" height="9"/><rect x="622" y="252" width="12" height="9"/><rect x="606" y="265" width="12" height="9"/><rect x="622" y="265" width="12" height="9"/><rect x="606" y="278" width="12" height="9"/><rect x="622" y="278" width="12" height="9"/></g><rect id="ring" x="592" y="238" width="56" height="62" rx="8" fill="none" stroke="#e8431f" stroke-width="7" hidden/></g></g>
+<!-- thermometer -->
+<g><rect x="224" y="150" width="16" height="104" rx="8" fill="#fff" stroke="#8a5a30" stroke-width="3"/><rect id="merc" x="229" y="210" width="6" height="44" fill="#d63b23"/><circle cx="232" cy="260" r="13" fill="#d63b23" stroke="#8a5a30" stroke-width="3"/></g>
+<path id="beam1" class="f" d="M130 66h150l80 434H20z" fill="#ffe98a"/><path id="beam2" class="f" d="M510 66h150l110 434H420z" fill="#ffe98a"/><path id="ray" class="f" d="M40 130h150l200 370H60z" fill="#fff1a8"/>
+<!-- teacher -->
+<g id="teacher" class="f"><path d="M536 372v-62q0-24 24-24t24 24v62z" fill="#c8492c"/><circle cx="560" cy="264" r="20" fill="#8d5a3a"/><path d="M539 262q0-24 21-24t21 24q-12-10-42 0z" fill="#2a1c14"/><path d="M540 306l-34-22" stroke="#c8492c" stroke-width="12" stroke-linecap="round"/><circle cx="503" cy="282" r="7" fill="#8d5a3a"/></g>
+<g id="kids"></g>
+<g id="desks"></g>
+<rect id="dark" class="f" width="800" height="500" fill="#101a22"/>
+<!-- lights -->
+<g font-size="24" text-anchor="middle"><path d="M160 34v18M250 34v18M540 34v18M630 34v18" stroke="#6b6b64" stroke-width="4"/>
+<rect id="l1" class="f" x="130" y="50" width="150" height="17" rx="5"/><rect id="l2" class="f" x="510" y="50" width="150" height="17" rx="5"/>
+<g id="lab" class="f"><text x="205" y="93">window lights</text><text x="585" y="93">inner lights</text></g></g>
+<!-- fan -->
+<g transform="translate(395 86)"><path d="M-3-52h6v44h-6z" fill="#6b6b64"/><g transform="scale(1 .3)"><g id="fan"><path id="bl" d="M10-10q50-16 92-2 8 12 0 24-44 12-92-4z" fill="#7a4d28"/><use href="#bl" transform="rotate(120)"/><use href="#bl" transform="rotate(240)"/></g></g><ellipse rx="17" ry="11" fill="#55534c"/></g>
+<rect id="spot" rx="10" fill="none" stroke="#e8431f" stroke-width="8" hidden/>
+<!-- office computer -->
+<g id="office" hidden><rect x="56" y="150" width="330" height="222" rx="10" fill="#2b2b28"/><rect x="70" y="164" width="302" height="184" fill="#fffdf4"/><path d="M26 372h390l-22 20H48z" fill="#55534c"/>
+<g fill="#17261f"><text x="221" y="198" text-anchor="middle" font-size="26">Office computer</text><path d="M84 212h274v3H84z"/><text x="90" y="262" font-size="30" font-weight="700">Room 1</text><text x="90" y="318" font-size="30" font-weight="700">Room 2</text></g>
+<g text-anchor="middle" font-size="26" font-weight="700" fill="#17261f"><rect id="r1b" x="212" y="232" width="146" height="42" rx="5"/><text id="r1" x="285" y="262"></text><rect x="212" y="288" width="146" height="42" rx="5" fill="#d5dcd2"/><text x="285" y="318">EMPTY</text></g></g>
+<g id="msg" hidden><rect width="150" height="46" rx="6" fill="#e8431f"/><text id="msgt" x="75" y="32" text-anchor="middle" font-size="25" font-weight="700" fill="#fff"></text></g>
+<!-- clock -->
+<g id="clock" hidden><rect x="180" y="404" width="440" height="90" rx="6" fill="#fffdf4" stroke="#17261f" stroke-width="4"/><g text-anchor="middle" font-size="31" font-weight="700" fill="#17261f"><text id="clk" x="400" y="440"></text><text id="clk2" x="400" y="477"></text></g></g>
+<g id="pad" hidden><rect x="215" y="152" width="370" height="196" rx="8" fill="#2b2b28"/><rect x="235" y="172" width="330" height="70" fill="#cfe3a4"/><g font-size="26" font-weight="700" fill="#17261f" text-anchor="middle"><text id="p1" x="400" y="203"></text><text id="p2" x="400" y="232"></text></g><g id="keys"></g></g>
+</svg>
+<dl class="now"><div id="n1"><dt>Window lights</dt><dd></dd></div><div id="n2"><dt>Inner lights</dt><dd></dd></div><div id="n3"><dt>Fan</dt><dd></dd></div></dl>
+
+<section id="say" aria-live="polite"><h2></h2><p></p></section>
+<div class="play" id="play" hidden>
+<button id="b-people" aria-pressed="true">People inside</button><button id="b-sun" aria-pressed="false">Sunny outside</button>
+<button id="b-hot" aria-pressed="false">Hot room</button><button id="b-lec" aria-pressed="false">Lecture</button></div>
+<button class="go" id="next"></button>
+<a class="go" id="form1" hidden target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfDPUHvqjh7iOzJL-XHvMn-PKIgYEEe4L9NWcZherrFJSL4ug/viewform">Tell us what you think</a>
+<div class="row"><button class="plain" id="back">Go back</button><span id="count" class="sm"></span></div>
+</main>
+<footer><div>
+<h2>Now tell us what you think</h2>
+<p>Finished with the room? Please answer a few short questions. There are no wrong answers. "I did not understand this" helps too.</p>
+<p><a class="go" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfDPUHvqjh7iOzJL-XHvMn-PKIgYEEe4L9NWcZherrFJSL4ug/viewform">Open the questions</a></p>
+<p class="sm">This page is a drawing that follows the same rules as ClassSense, a student project. The working model runs in a computer simulator. It has not been put in a real classroom yet.</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shirts=['#e08a1e','#2f7d5b','#b8402a','#d9b13b'],skin=['#8d5a3a','#a96f47','#6f452b','#9a633f'];
+$('kids').innerHTML=[90,270,450,630].map((x,i)=>`<g class="f kid"><path d="M${x} 440v-34q0-26 28-26t28 26v34z" fill="${shirts[i]}"/><circle cx="${x+28}" cy="358" r="21" fill="${skin[i]}"/><path d="M${x+6} 356q0-25 22-25t22 25q-16-12-44 0z" fill="#241811"/><circle cx="${x+21}" cy="360" r="2.6"/><circle cx="${x+35}" cy="360" r="2.6"/></g>`).join('');
+$('desks').innerHTML=[60,240,420,600].map(x=>`<path d="M${x} 416h116v13H${x}z" fill="#e2ae6d"/><path d="M${x+8} 429h9v52h-9zM${x+99} 429h9v52h-9z" fill="#6b4425"/>`).join('');
+$('keys').innerHTML=['1','2','3','4','5','*','6','7','8','9','0','#'].map((k,i)=>`<g transform="translate(${237+(i%6)*55} ${254+(i>5?44:0)})"><rect width="50" height="36" rx="4" fill="#fffdf4"/><text x="25" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#17261f">${k}</text></g>`).join('');
+
+// Same rules as the real program: window lights need people and no daylight, the fan starts at 26 °C and speeds up at 28 and 30.
+let s={people:0,sun:0,temp:24,lec:0},step=0,timer=0,angle=0,speed=0,last=0;
+const lights=()=>{if(s.old)return{use:1,win:true,inn:true,fan:3};const use=(s.people&&!s.off)||s.lec;return{use,win:use&&!s.sun,inn:use,fan:!use||s.temp<26?0:s.temp<28?1:s.temp<30?2:3}};
+const see=(i,on)=>$(i).toggleAttribute('hidden',!on);
+const tell=(a,b)=>{see('clock',1);$('clk').textContent=a;$('clk2').textContent=b};
+function draw(){
+  const r=lights(),op=(i,v)=>$(i).style.opacity=v;
+  op('teacher',s.people);op('kit',s.old?0:1);document.querySelectorAll('.kid').forEach((k,i)=>{k.style.opacity=s.people;k.style.transitionDelay=calm?'0s':i*.15+'s'});
+  op('sun',s.sun);op('cloud',s.sun?0:1);$('sky').style.fill=s.sun?'#86cdea':'#5d717a';
+  op('dark',s.sun?(r.inn?.02:.24):(r.inn?.04:.58));op('beam1',r.win?.42:0);op('beam2',r.inn?.42:0);op('ray',s.sun?.42:0);
+  $('l1').style.fill=r.win?'#ffe14d':'#77776f';$('l2').style.fill=r.inn?'#ffe14d':'#77776f';
+  $('lab').style.fill=r.inn||s.sun?'#17261f':'#fffdf4';$('eye').style.fill=s.people?'#d63b23':'#8c8c84';
+  const h=(s.temp-14)*4.4;$('merc').setAttribute('height',h);$('merc').setAttribute('y',254-h);
+  $('scr1').textContent=s.lec?'LECTURE':r.use?'IN USE':'EMPTY';$('scr2').textContent=s.lec?(s.left??60)+' min':s.temp+'°C';see('lec',s.lec);see('notes',!s.lec);
+  [['n1',r.win?'ON':'OFF',r.win],['n2',r.inn?'ON':'OFF',r.inn],['n3',['OFF','Slow','Medium','Fast'][r.fan],r.fan]].forEach(([i,t,on])=>{$(i).className=on?'on':'';$(i).lastElementChild.textContent=t});
+  const was=speed;speed=[0,.12,.3,.6][r.fan];if(!was&&speed&&!calm){last=performance.now();requestAnimationFrame(spin)}
+}
+function spin(t){angle+=(t-last)*speed;last=t;$('fan').setAttribute('transform',`rotate(${angle%360})`);if(speed)requestAnimationFrame(spin)}
+
+// Runs a list of small changes one after another; the button waits until they are done.
+function run(list,ms,end){clearInterval(timer);$('next').disabled=true;let i=0;const go=()=>{if(i<list.length)list[i++]();else{clearInterval(timer);$('next').disabled=false;end&&end()}};go();timer=setInterval(go,ms)}
+const pad=(a,b)=>()=>{$('pad').removeAttribute('hidden');$('p1').textContent=a;$('p2').textContent=b};
+const spot=(x,y,w,h,a,b)=>()=>{see('spot',1);Object.entries({x,y,width:w,height:h}).forEach(([k,v])=>$('spot').setAttribute(k,v));tell(a,b)};
+// The message slides from the small wall screen to the office computer.
+const send=word=>()=>{see('msg',1);$('msgt').textContent=word;tell('The room sends a message:','"'+word.toLowerCase()+'"');const from=[520,184],to=[208,230],t0=performance.now();
+  const mv=t=>{const k=calm?1:Math.min(1,(t-t0)/1500),e=k*k*(3-2*k);$('msg').setAttribute('transform',`translate(${from[0]+(to[0]-from[0])*e} ${from[1]+(to[1]-from[1])*e})`);if(k<1)requestAnimationFrame(mv);else{see('msg',0);room(word)}};requestAnimationFrame(mv)};
+const room=w=>{$('r1').textContent=w;$('r1b').style.fill=w=='IN USE'?'#ffd23f':'#d5dcd2'};
+const steps=[
+ {b:'See the answer',h:'The problem',p:'The class has finished and everyone has gone home. Nobody switched anything off, so the lights and the fan keep running. That wastes electricity.',s:{people:1,sun:0,temp:31,lec:0,old:1},
+  go(){run([()=>tell('The class ends','Everyone goes home'),()=>{s.people=0;draw();tell('The room is empty','Everything is still ON')},()=>tell('One hour later','Still ON'),()=>tell('All night','Still ON')],1500)}},
+ {b:'Start with an empty room',h:'The answer: a room that notices',p:'ClassSense puts a few small parts in the room. They notice what is happening, and a tiny computer switches the lights and the fan.',s:{people:1,sun:1,temp:27,lec:0},
+  go(){run([spot(680,82,64,64,'The sensor','sees people move'),spot(22,112,184,188,'A light sensor','checks for daylight'),spot(208,142,48,138,'The thermometer','feels how hot it is'),spot(540,168,108,76,'The small screen','tells you what is going on'),
+   spot(592,238,56,62,'The keypad is for','teachers and staff'),()=>{see('spot',0);tell('Now watch them work','together')}],2200)}},
+ {b:'Let people walk in',h:'The room is empty',p:'It is a dark, cloudy day. Nobody is inside, so the lights and the fan are off. No electricity is wasted.',s:{people:0,sun:0,temp:24,lec:0}},
+ {b:'Make the sun come out',h:'People walk in. The lights come on.',p:'Nobody touched a switch. A small sensor above the door saw them move.',s:{people:1,sun:0,temp:24,lec:0}},
+ {b:'Make the room hot',h:'It is sunny now',p:'The sun lights the window side, so the window lights go off. The inner lights stay on for people who sit far from the window.',s:{people:1,sun:1,temp:24,lec:0}},
+ {b:'Start a lecture',h:'It gets hot. The fan starts.',p:'The fan starts at 26°C. The hotter it gets, the faster it turns.',s:{people:1,sun:1,temp:24,lec:0},
+  go(){run([25,26,27,28,29,30,31].map(t=>()=>{s.temp=t;draw()}),700)}},
+ {b:'Everyone goes home',h:'In a lecture, people sit still',p:'The sensor sees only movement, so after 10 still minutes the lights go off. The teacher presses one key to stop this, and the lights stay on for an hour.',s:{people:1,sun:1,temp:31,lec:0},
+  go(){const still=m=>{$('eye').style.fill='#8c8c84';tell(`Nobody moved for ${m} min`,s.lec?'Lights are still ON':m<10?'Waiting...':'Lights go OFF. Oh no!')};
+   run([()=>still(2),()=>still(6),()=>{s.off=1;draw();still(10)},()=>{see('ring',1);tell('The teacher presses','the lecture key')},
+    ()=>{s.off=0;s.lec=1;draw();tell('Lecture started','Lights stay ON for 1 hour')},()=>{see('ring',0);still(10)},...[20,30,45].map(m=>()=>{s.left=60-m;draw();still(m)})],1500)}},
+ {b:'See how staff change the settings',h:'Everyone has left',p:'It is evening. The room waits 10 minutes, in case someone comes back. Then the lights and the fan go off by themselves.',s:{people:1,sun:0,temp:31,lec:0},
+  go(){document.querySelectorAll('.kid').forEach(k=>k.style.opacity=0);$('teacher').style.opacity=0;$('eye').style.fill='#8c8c84';
+   run([0,1,2,3,4,5,6,7,8,9,10].map(m=>()=>tell(`Empty for ${m} min`,m<10?'Waiting...':'Everything goes OFF')),420,()=>{s.people=0;draw()})}},
+ {b:'See what the office sees',h:'Only staff can change the settings',p:'Staff type a secret number (a PIN) on a keypad. Here they change the waiting time from 10 to 15 minutes. Three wrong PINs lock the keypad for 60 seconds.',s:{people:0,sun:1,temp:31,lec:0},
+  go(){run([pad('Type your PIN','_ _ _ _'),pad('Type your PIN','* _ _ _'),pad('Type your PIN','* * _ _'),pad('Type your PIN','* * * _'),pad('Type your PIN','* * * *'),pad('Waiting time','10 minutes'),pad('Waiting time','15 minutes'),pad('Waiting time','Saved: 15 min')],750)}},
+ {b:'Try the room yourself',h:'The office can check from far away',p:'The room sends short messages over the internet, so staff can find a free room without walking around. The messages may pass through, or be kept on, a computer in another country. They never have names or photos.',s:{people:1,sun:0,temp:24,lec:0},
+  go(){see('office',1);room('');run([send('IN USE'),()=>tell('The office sees:','Room 1 is in use'),()=>{s.people=0;draw();tell('Everyone leaves','Lights go OFF after 10 min')},send('EMPTY'),()=>tell('The office sees:','Room 1 is free'),()=>tell('No names, no photos','Only facts about the room')],2300)}},
+ {h:'Your turn',p:'',s:{people:1,sun:0,temp:24,lec:0},free:1}];
+function why(){const r=lights();$('say').lastElementChild.textContent=(!r.use?'Nobody is inside, so everything is off.':(s.lec?'The teacher pressed the lecture key, so the lights stay on for one hour, even if nobody moves. ':'')+(s.sun?'The sun lights the window side, so only the inner lights are on.':'It is dark outside, so both rows of lights are on.')+(r.fan?' The room is hot, so the fan is on.':' The room is cool, so the fan is off.'))+' Change something and see what happens.';
+ [['people',s.people],['sun',s.sun],['hot',s.temp>25],['lec',s.lec]].forEach(([i,v])=>$('b-'+i).setAttribute('aria-pressed',!!v))}
+function show(n){
+  clearInterval(timer);step=n;const x=steps[n];s={...x.s};see('intro',!n);['clock','pad','ring','spot','office','msg'].forEach(i=>see(i,0));draw();
+  $('say').firstElementChild.textContent=x.h;$('say').lastElementChild.textContent=x.p;$('next').textContent=x.b||'';$('next').disabled=false;
+  $('next').hidden=!!x.free;$('form1').hidden=$('play').hidden=!x.free;$('back').style.visibility=n?'visible':'hidden';$('count').textContent=`Step ${n+1} of ${steps.length}`;
+  if(x.free)why();if(x.go)x.go();
+}
+$('next').onclick=()=>show(step+1);$('back').onclick=()=>show(step-1);
+const flip=(i,f)=>$('b-'+i).onclick=()=>{clearInterval(timer);f();see('ring',0);see('clock',0);draw();why();
+  if(s.lec){if(i=='lec'){see('ring',1);setTimeout(()=>see('ring',0),1500)}tell('Lecture: lights stay ON',s.people?'even if nobody moves':'even with nobody moving')}};
+flip('people',()=>s.people=+!s.people);flip('sun',()=>s.sun=+!s.sun);flip('hot',()=>s.temp=s.temp>25?24:31);flip('lec',()=>s.lec=+!s.lec);
+show(0);
+}
+</script>
+</body>
+</html>
